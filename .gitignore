@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-e2e/
+test-results/
+playwright-report/
+*.local
+.env
+
+# Built by the asset scripts; not needed to play or build the game
+assets/export/
+*.blend1
+
+# Reference pictures whose rights are not confirmed (see assets/CREDITS.md); no longer used
+assets/menu/source/menu-reference.webp
+assets/menu/character/engineer*
+
+.claude/settings.local.json

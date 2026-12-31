@@ -1,0 +1,21 @@
+/* Design tokens of the menu. One unit --u is a pixel of the 1920 x 1080 design, scaled to the window. */
+:root {
+  --u: max(0.58px, min(100vw / 1920, 100vh / 1080));
+
+  --ink: #050b1a; --navy-900: #081226; --navy-800: #0c1a36; --navy-700: #12264c; --navy-600: #1b3a70;
+  --line: #2f5a9c; --line-soft: #3d6cb055; --cyan: #58c6ff; --cyan-pale: #b9e6ff; --blue: #2f8bff;
+  --gold: #ffbe2e; --gold-deep: #e98d0c; --violet: #8b5cf6; --red: #ff4d5e; --green: #46e08a;
+  --text: #f1f6ff; --text-soft: #b3c4e0; --glass: #0a1730d9;
+
+  --font: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --t-small: max(12px, 17 * var(--u)); --t-body: max(14px, 20 * var(--u)); --t-title: max(18px, 30 * var(--u)); --t-button: max(18px, 31 * var(--u));
+
+  --s1: calc(6 * var(--u)); --s2: calc(12 * var(--u)); --s3: calc(20 * var(--u)); --s4: calc(32 * var(--u)); --edge: calc(40 * var(--u));
+
+  --border: max(1px, 1.5 * var(--u)) solid var(--line);
+  --radius: calc(12 * var(--u));
+  --shadow: 0 calc(12 * var(--u)) calc(40 * var(--u)) #0109;
+  --cut: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+
+  --fast: 0.14s; --mid: 0.32s; --slow: 0.7s; --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

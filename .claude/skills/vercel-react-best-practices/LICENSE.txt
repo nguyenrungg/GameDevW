@@ -1,0 +1,3 @@
+MIT License. Declared in the upstream README and in this skill's frontmatter (`license: MIT`).
+Upstream ships no separate LICENSE file: https://github.com/vercel-labs/agent-skills
+Copyright (c) Vercel, Inc.

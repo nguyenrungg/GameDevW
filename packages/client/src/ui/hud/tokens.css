@@ -1,0 +1,24 @@
+/*
+ * Design tokens of the HUD. --h is a pixel of the 1920 x 1080 design, scaled to the window. The three themes change
+ * only the colours below; no component names a colour of its own. Registered as colours, so that a change of theme fades.
+ */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #45d4ff; }
+@property --accent-2 { syntax: "<color>"; inherits: true; initial-value: #2f7dff; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #07142bd1; }
+@property --panel-2 { syntax: "<color>"; inherits: true; initial-value: #0d2549b8; }
+
+.hud, .info {
+  --h: clamp(0.62px, min(100vw / 1920, 100vh / 1080), 1.5px);
+
+  --ink: #eaf6ff; --soft: #a9c3df; --faint: #7f9bbb;
+  --good: #4be8a4; --bad: #ff7a86; --warn: #ffc94d; --health: #37d6ff; --stamina: #6ff0b8; --foe: #ff4358; --ally: #b98cff; --task: #ffb43d;
+
+  --f-tiny: max(11px, 14 * var(--h)); --f-small: max(12px, 16 * var(--h)); --f-body: max(13px, 18 * var(--h)); --f-title: max(14px, 20 * var(--h)); --f-big: max(22px, 40 * var(--h));
+  --g1: calc(5 * var(--h)); --g2: calc(10 * var(--h)); --g3: calc(16 * var(--h)); --edge: calc(24 * var(--h));
+  --cut: calc(16 * var(--h)); --line: max(1px, 1.5 * var(--h));
+  --slot: calc(78 * var(--h)); --slot-big: calc(104 * var(--h));
+
+  --quick: 0.14s; --move: 0.28s; --slowly: 0.6s; --theme: 1.4s; --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hud[data-theme="danger"] { --accent: #ffa14a; --accent-2: #ff3d4f; --panel: #210d14d6; --panel-2: #43141ec0; }
+.hud[data-theme="awakened"] { --accent: #e261ff; --accent-2: #ff2f5b; --panel: #1b0729d9; --panel-2: #3f0d44c4; }

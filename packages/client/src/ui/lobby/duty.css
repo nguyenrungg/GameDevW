@@ -1,0 +1,73 @@
+/* Three cards in the middle of the hall. The hall stays in sight around and between them. */
+.duty-panel { --violet: #a36bff; box-sizing: border-box; width: min(calc(1290 * var(--h)), 100vw - 24px); min-width: min(760px, 100vw - 24px); max-width: none; max-height: calc(100vh - 16px); margin: auto; padding: calc(10 * var(--h)); overflow: hidden auto; border: 0; background: none; color: var(--ink); font-size: var(--f-small); line-height: 1.35; pointer-events: auto; animation: duty-open var(--move) var(--out); }
+.duty-panel:focus { outline: none; }
+.hud:has(.duty-panel) .go-area p { visibility: hidden; } /* the panel says the same */
+.duty-panel::backdrop { background: radial-gradient(60% 60%, #0308148c, #03081433); }
+.duty-panel :is(h2, p) { margin: 0; }
+.duty-panel header { width: fit-content; max-width: 94%; margin: 0 auto var(--g3); padding: calc(8 * var(--h)) calc(44 * var(--h)); background: var(--panel); text-align: center; clip-path: polygon(calc(22 * var(--h)) 0, calc(100% - 22 * var(--h)) 0, 100% 50%, calc(100% - 22 * var(--h)) 100%, calc(22 * var(--h)) 100%, 0 50%); }
+.duty-panel h2 { font-size: calc(30 * var(--h)); font-weight: 600; line-height: 1.15; }
+.duty-panel header p { color: var(--soft); }
+
+.duty-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(26 * var(--h)); margin: 0; padding: calc(12 * var(--h)) calc(8 * var(--h)); border: 0; perspective: calc(1700 * var(--h)); }
+.duty-card { --tone: var(--accent); position: relative; display: flex; flex-direction: column; gap: var(--g2); min-width: 0; padding: var(--g3) calc(20 * var(--h)) calc(20 * var(--h)); border: var(--line) solid color-mix(in srgb, var(--tone) 55%, transparent); border-radius: calc(10 * var(--h)); background: radial-gradient(90% 38% at 50% 17%, color-mix(in srgb, var(--violet) 34%, transparent), transparent), linear-gradient(#0c2149eb, #070f26f2); box-shadow: 0 0 calc(18 * var(--h)) color-mix(in srgb, var(--tone) 18%, transparent), inset 0 0 calc(30 * var(--h)) #0a1c4499; cursor: pointer; transition: translate var(--move) var(--out), box-shadow var(--move), border-color var(--move), opacity var(--move); }
+[data-glass="on"] .duty-card { background: radial-gradient(90% 38% at 50% 17%, color-mix(in srgb, var(--violet) 34%, transparent), transparent), linear-gradient(#0c2149c4, #070f26db); backdrop-filter: blur(9px); }
+.duty-card input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.duty-card .card-top { display: flex; align-items: center; justify-content: space-between; min-height: calc(26 * var(--h)); }
+.duty-card .card-top em { display: flex; align-items: center; gap: var(--g1); color: var(--good); font-style: normal; }
+.duty-card .emblem { display: grid; place-items: center; align-self: center; width: calc(112 * var(--h)); height: calc(112 * var(--h)); background: linear-gradient(140deg, color-mix(in srgb, var(--tone) 42%, #0a1838), color-mix(in srgb, var(--violet) 55%, #0a1838)); clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%); font-size: calc(62 * var(--h)); transition: scale var(--move) var(--out); }
+.duty-card strong { text-align: center; font-size: calc(29 * var(--h)); font-weight: 600; line-height: 1.15; }
+.duty-card .card-about { min-height: 2.7em; text-align: center; font-size: var(--f-body); }
+.duty-card .card-facts { display: grid; gap: calc(6 * var(--h)); padding-top: var(--g2); border-top: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); }
+.duty-card .card-facts > span { display: grid; grid-template-columns: 6.2em 1fr; }
+.duty-card i { color: var(--soft); font-style: normal; }
+.duty-card .as-spy { margin-top: auto; padding: var(--g2); border-left: calc(3 * var(--h)) solid var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent); }
+.duty-card .as-spy i { display: block; color: #cdb2ff; }
+
+.duty-cards:enabled .duty-card:hover { translate: 0 calc(-8 * var(--h)); box-shadow: 0 calc(10 * var(--h)) calc(34 * var(--h)) color-mix(in srgb, var(--tone) 38%, transparent), inset 0 0 calc(30 * var(--h)) #14357899; }
+.duty-cards:enabled .duty-card:hover .emblem { scale: 1.08; }
+.duty-card:has(:checked) { border-color: var(--tone); box-shadow: 0 0 0 calc(2 * var(--h)) var(--tone), 0 0 calc(40 * var(--h)) color-mix(in srgb, var(--tone) 50%, transparent), inset 0 0 calc(40 * var(--h)) color-mix(in srgb, var(--tone) 24%, transparent); }
+.duty-card.mine { --tone: var(--good); }
+.duty-card:has(:focus-visible) { outline: 3px solid #fff; outline-offset: calc(5 * var(--h)); }
+.duty-cards:disabled .duty-card { cursor: default; }
+.duty-cards:disabled .duty-card:not(.mine) { opacity: 0.55; }
+
+/* The back of a card. It covers the front until the card has turned half way. */
+.duty-card .back { position: absolute; inset: calc(-1 * var(--line)); display: none; place-items: center; border: calc(3 * var(--h)) double color-mix(in srgb, var(--violet) 80%, white); border-radius: inherit; background: repeating-linear-gradient(45deg, #1a1450 0 calc(12 * var(--h)), #130f3e 0 calc(24 * var(--h))); color: #c8adff; font-size: calc(110 * var(--h)); }
+.dealt .duty-card { animation: duty-turn 0.75s var(--out) calc(0.12s + 0.17s * var(--i)) both; }
+.dealt .back { display: grid; animation: duty-back 0.75s var(--out) calc(0.12s + 0.17s * var(--i)) both; }
+.duty-card.sealed { animation: duty-seal 0.6s var(--out); }
+/* Keeps the deal in the list, so that it does not start again when another card is marked afterwards. */
+.dealt .duty-card.sealed { animation: duty-turn 0.75s var(--out) calc(0.12s + 0.17s * var(--i)) both, duty-seal 0.6s var(--out); }
+.duty-card.sealed::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 calc(3 * var(--h)) var(--good); animation: duty-wave 0.9s ease-out both; pointer-events: none; }
+.duty-card.sealed .card-top em { animation: duty-stamp 0.45s var(--out); }
+
+.duty-panel footer { display: flex; align-items: center; gap: var(--g3); margin-top: var(--g2); padding: var(--g2) var(--g3); background: var(--panel); border-radius: calc(8 * var(--h)); }
+.duty-panel footer p { flex: 1; }
+.duty-panel .refused { color: var(--bad); }
+.duty-panel footer button { min-height: max(42px, 56 * var(--h)); padding: 0 calc(26 * var(--h)); border: 0; background: #1d3a6b; color: #fff; font: inherit; font-size: var(--f-title); cursor: pointer; clip-path: polygon(calc(14 * var(--h)) 0, 100% 0, calc(100% - 14 * var(--h)) 100%, 0 100%); transition: filter var(--quick); }
+.duty-panel footer .confirm { background: linear-gradient(120deg, #7a3dff, #21b8f2); font-weight: 600; }
+.duty-panel footer button:hover:not(:disabled) { filter: brightness(1.2); }
+.duty-panel footer .confirm:disabled { background: #1a2c4f; color: var(--faint); cursor: default; }
+.duty-panel footer button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+@keyframes duty-open { from { opacity: 0; transform: translateY(calc(20 * var(--h))); } }
+@keyframes duty-turn { from { opacity: 0; transform: translateY(calc(70 * var(--h))) rotateY(180deg); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes duty-back { from, 18% { visibility: visible; } 18.1%, to { visibility: hidden; } }
+@keyframes duty-seal { 30% { transform: scale(1.035); } }
+@keyframes duty-wave { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.12, 1.07); } }
+@keyframes duty-stamp { from { opacity: 0; scale: 2.2; } }
+
+/* The button of the hall's menu tells its owner whether something is still to do. */
+.hall-menu .role-mark { position: absolute; top: calc(8 * var(--h)); right: calc(8 * var(--h)); display: grid; place-items: center; width: max(15px, 21 * var(--h)); height: max(15px, 21 * var(--h)); border-radius: 50%; background: var(--warn); color: #221500; font-size: max(11px, 15 * var(--h)); font-weight: 700; line-height: 1; }
+.hall-menu .role-mark.done { background: #14895f; color: #fff; }
+.hall-menu .role-mark .sign { font-size: 0.85em; color: inherit; }
+.hall-menu .role-mark:not(.done) { animation: duty-todo 1.5s ease-in-out infinite; }
+@keyframes duty-todo { 50% { box-shadow: 0 0 0 calc(6 * var(--h)) color-mix(in srgb, var(--warn) 25%, transparent); } }
+
+[data-motion="off"] :is(.duty-panel, .duty-panel *, .duty-card.sealed::after, .hall-menu .role-mark) { animation: none !important; transition: none !important; }
+[data-motion="off"] .duty-card :is(.back) { display: none; }
+[data-motion="off"] .duty-card.sealed::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .duty-panel, .duty-panel *, .duty-card.sealed::after, .hall-menu .role-mark { animation: none !important; transition: none !important; }
+  .duty-card .back, .duty-card.sealed::after { display: none; }
+}

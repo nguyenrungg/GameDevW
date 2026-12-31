@@ -1,0 +1,38 @@
+{
+  "name": "it-survival",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run typecheck && npm run build -w @its/client",
+    "typecheck": "tsc -p packages/shared && tsc -p packages/server && tsc -p packages/client && tsc -p tests",
+    "test": "vitest run",
+    "test:e2e": "npm run build:e2e -w @its/client && playwright test --grep-invert @alone && playwright test --grep @alone --workers=1",
+    "benchmark": "npm run build:e2e -w @its/client && node scripts/benchmark.mjs",
+    "loadtest": "node scripts/loadtest.mjs",
+    "assets": "node scripts/asset-pipeline/build.mjs",
+    "sounds": "node scripts/audio/build.mjs",
+    "menu:character": "node scripts/menu/character.mjs",
+    "menu:art": "node scripts/menu/art.mjs",
+    "start": "node scripts/start.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.3.0",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
