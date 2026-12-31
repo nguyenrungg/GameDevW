@@ -149,4 +149,22 @@ Không bao giờ gửi cho phe thường: ai phá, ai làm giả, hồi chiêu c
 
 ## Đo được (i7-9700, R7 430)
 
-Đang đo lại, số liệu sẽ được thêm sau.
+**Lợi thế có tác dụng.** Bot đơn giản đấu trên luật thật từ lúc Boss thoát, 24 trận mỗi ô, nên chỉ dùng để so sánh, không dự báo người chơi thật. Tỷ lệ phe thường thắng:
+
+| Người / Gián điệp | Nhiệm vụ đã xong | Có lợi thế | Tắt lợi thế |
+|---|---|---|---|
+| 5 / 1 | 30% | 4% | 0% |
+| 5 / 1 | 60% | 46% | 25% |
+| 5 / 1 | 90% | 46% | 42% |
+| 10 / 2 | 30% | 4% | 8% |
+| 10 / 2 | 60% | 21% | 8% |
+| 10 / 2 | 90% | 42% | 13% |
+| 15 / 3 | 30% | 13% | 13% |
+| 15 / 3 | 60% | 25% | 8% |
+| 15 / 3 | 90% | 38% | 29% |
+
+Với 24 trận, mỗi ô có thể lệch khoảng 20 điểm phần trăm. Boss thoát sớm khi mới xong 30% thì phe thường gần như thua; cần chơi thử với người thật rồi mới chỉnh.
+
+**Khung hình** (1080p, 15 nhân vật, mức Cao, game tự giảm chất lượng): phòng máy chủ 50,4 và 52,4 FPS khi không có trạm, 50,2 và 50,9 khi có; sảnh 59,0 và 60,0. Trạm thêm 15 đến 25 lệnh vẽ. Một lần đo sảnh khác bị bỏ vì số lệnh vẽ và mức chất lượng đổi giữa chừng.
+
+**Máy chủ**, 4 phòng 60 người: 17,2 KB/s mỗi người, tick p99 15,6 ms, dài nhất 48,6 ms.

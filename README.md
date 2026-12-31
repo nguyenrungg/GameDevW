@@ -76,6 +76,10 @@ Mỗi nghề có năm nhiệm vụ, tổng cộng 40. Chúng dùng mini-game (n�
 
 ![Mini-game trong trận](docs/images/minigames.jpg)
 
+![Các trạm làm việc](docs/images/stations.jpg)
+
+Thử với ba người (ba thẻ trình duyệt), chủ phòng là Gián điệp nếu ba người lần lượt chọn Programmer, Network Engineer, Security Engineer. Trong PowerShell: `$env:SPIES="1"; $env:MATCH_SEED="1"; $env:MIN_PLAYERS="3"; $env:SHOW_ANSWERS="1"; npm run dev`.
+
 Luật, danh sách 40 nhiệm vụ và số đo: [ADR 0022](docs/adr/0022-missions-and-sabotage.md).
 
 Các bước sửa bằng tay và lắp ráp:
